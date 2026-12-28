@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{% if page.home %}{{ site.app_name }}: {{ site.tagline }}{% else %}{{ page.title }} | {{ site.app_name }}{% endif %}</title>
+  <meta name="description" content="{{ page.description | replace: '[app]', site.app_name | escape }}" />
+  <link rel="icon" href="assets/app-icon.jpg" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+{%- assign all_pages = site.html_pages | where_exp: "p", "p.footer_order" | sort: "footer_order" %}
+{%- assign policy = all_pages | where: "privacy_policy", true | first %}
+<body>
+  <a class="skip" href="#main">Skip to the page</a>
+  <header class="site-header">
+    <div class="wrap">
+      <img src="assets/app-icon.jpg" alt="" width="36" height="36" />
+      <a class="brand" href="index.html">{{ site.app_name }}</a>
+      <nav aria-label="Main">
+        <a href="restaurants.html">For restaurants</a>
+        <a href="support.html">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+{%- if page.home %}
+{{ content }}
+{%- else %}
+    <section class="page-header">
+      <div class="wrap">
+        <h1>{{ page.title }}</h1>
+        {%- if page.subtitle %}
+        <p class="subtitle">{{ page.subtitle }}</p>
+        {%- endif %}
+      </div>
+    </section>
+    <section class="content">
+      <div class="wrap">
+{{ content }}
+      </div>
+    </section>
+{%- endif %}
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <nav aria-label="Footer">
+        <a href="index.html">Home</a>
+        {%- for p in all_pages %}
+        <a href="{{ p.url | remove_first: '/' }}">{{ p.footer | default: p.title }}</a>
+        {%- endfor %}
+        {%- unless policy %}
+        <a href="{{ site.current_privacy_url }}">Privacy policy</a>
+        {%- endunless %}
+      </nav>
+      {%- if site.legal_line != "" %}
+      <p>{{ site.legal_line }}</p>
+      {%- endif %}
+    </div>
+  </footer>
+</body>
+</html>

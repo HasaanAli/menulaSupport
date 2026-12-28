@@ -1,0 +1,66 @@
+---
+home: true
+description: "Search dishes, read menus in your language and see prices before you step in. Free, with no account needed."
+---
+<section class="hero">
+  <div class="wrap">
+    <img src="assets/app-icon.jpg" alt="{{ site.app_name }} app icon" width="88" height="88" />
+    <h1>Real menus near you, in your language</h1>
+    <p>See what the restaurants around you serve, and what it costs, before you walk in. Then call or message the restaurant yourself. {{ site.app_name }} adds no fees, and you don't need an account.</p>
+    {%- if site.app_store_url != "" or site.google_play_url != "" %}
+    <p class="stores">
+      {%- if site.app_store_url != "" %}
+      <a class="button" href="{{ site.app_store_url }}">Download on the App Store</a>
+      {%- endif %}
+      {%- if site.google_play_url != "" %}
+      <a class="button" href="{{ site.google_play_url }}">Get it on Google Play</a>
+      {%- endif %}
+    </p>
+    {%- endif %}
+  </div>
+</section>
+
+<section class="content">
+  <div class="wrap">
+    <h2>How it works</h2>
+    <ol class="steps">
+      <li><strong>Find a dish or a restaurant.</strong> Search by name, or browse what's near you.</li>
+      <li><strong>Read the menu your way.</strong> Translate it, or have it read aloud.</li>
+      <li><strong>Contact the restaurant.</strong> Call, or let {{ site.app_name }} write your WhatsApp message. The restaurant replies to you directly.</li>
+    </ol>
+
+    <h2>What you can do</h2>
+    <div class="feature-grid">
+      <div class="feature-card">
+        <h3>Translate menus</h3>
+        <p>Into English, Arabic, Urdu, Hindi, Filipino, Chinese, Spanish and Japanese.</p>
+      </div>
+      <div class="feature-card">
+        <h3>Filter dishes</h3>
+        <p>By price, diet, spice level and allergens.</p>
+      </div>
+      <div class="feature-card">
+        <h3>Ask for a table</h3>
+        <p>With a ready-made WhatsApp message.</p>
+      </div>
+      <div class="feature-card">
+        <h3>Order again</h3>
+        <p>From your Sent list, in a few taps.</p>
+      </div>
+      <div class="feature-card">
+        <h3>Tell us what's missing</h3>
+        <p>Suggest a restaurant, or report one that has closed.</p>
+      </div>
+    </div>
+
+    <h2>Halal, and honest about it</h2>
+    <p>{{ site.app_name }} is made for halal food. We leave pork and alcohol off the menus we add. What a listing says about halal comes from the restaurant or its menu, so please ask the restaurant if you need to be certain.</p>
+
+    <h2>Where we are</h2>
+    <p>{{ site.app_name }} started in Doha, Qatar, and more restaurants are being added. Prices can change, and the restaurant always confirms the final price.</p>
+
+    <div class="notice">
+      <strong>Do you run a restaurant?</strong> List your menu for free, and hear from diners on your own phone. <a href="restaurants.html">See how it works for restaurants</a>.
+    </div>
+  </div>
+</section>
